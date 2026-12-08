@@ -1419,7 +1419,6 @@ function renderSupAgoSuc(suc){
    +'<td class="mono" style="color:var(--gris)">'+d.inv_fin+'</td>'
    +'<td class="mono" style="font-weight:700;color:'+col+'">'+mpz(d.merma_pz)+'</td>'
    +'<td class="mono" style="font-weight:700;color:'+col+'">'+m$(d.merma_pesos)+'</td>'
-   +'<td class="mono" style="font-weight:700;color:'+col+'">'+mpct(d.pct_merma)+'</td>'
    +'</tr>';
  }).join('');
  var disp=tot_ini+tot_comp;
@@ -1434,9 +1433,8 @@ function renderSupAgoSuc(suc){
   +'<td class="mono">'+tot_fin+'</td>'
   +'<td class="mono" style="color:'+tot_col+'">'+mpz(Math.round(tot_mpz*1000)/1000)+'</td>'
   +'<td class="mono" style="color:'+tot_col+'">'+m$(tot_mpesos)+'</td>'
-  +'<td class="mono" style="color:'+tot_col+'">'+mpct(tot_pct)+'</td>'
   +'</tr>';
- el.innerHTML='<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Producto</th><th>Costo</th><th>Inicial</th><th>Compras</th><th>Traspasos</th><th>Ventas</th><th>Físico</th><th>Merma pz</th><th>Merma $</th><th>% Merma</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ el.innerHTML='<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Producto</th><th>Costo</th><th>Inicial</th><th>Compras</th><th>Traspasos</th><th>Ventas</th><th>Físico</th><th>Merma pz</th><th>Merma $</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 
 function renderSUP(el){
@@ -1498,14 +1496,14 @@ function renderSUP(el){
    else if(esOct) html+='<div class="card" style="background:#FFF8E1;border-left:4px solid var(--ambar)"><div style="font-size:12px;color:var(--txt)"><b>Octubre: diferencia neta de '+f$(totAgo.dif)+' ('+totAgo.pct+'% de Inicial + Compras)</b>, sin contar el insumo de producción (proteína vainilla Birdman 1.8 kg y chocolate Falcon 1.8 kg). Inicial = inventario final de septiembre (el mismo del corte 1–15 oct); compras = entregas de CEDIS en Odoo del 1 al 31 oct (incluye Habits); San Miguel = salidas de CEDIS a San Miguel aunque no haya validado la recepción en Odoo (corregido 6-nov); traspasos del Registro; ventas del Looker de conciliación; final = inventario de cierre del 31-oct con auditoría. LMNT en sobres (cajas ×30). <b>San Miguel</b> (corregido 6-nov): el sobrante de $6,313 era producto que CEDIS sí envió (Habits, Falcon, creatinas, LMNT) y San Miguel no había recibido en Odoo; ahora cierra con faltante de $631 (2.4%). <b>CDI</b> 27.6% sobre poco inventario ($1,187).</div></div>';
    else html+='<div class="card" style="background:#E8F5E9;border-left:4px solid var(--verde2)"><div style="font-size:12px;color:var(--txt)"><b>✅ 2.9% en agosto</b> — mejor que julio (9.1%). Compras validadas folio por folio contra OC Concentrado de CEDIS (10 folios excluidos por no confirmar entrega en el periodo, $55,569). 3 SKUs de insumo (consumo de producción) excluidos del cálculo. <b>Polanco (38.6%) y San Miguel (30.3%) siguen siendo los focos reales</b> — a esos no les afectó la depuración de folios, así que su problema es distinto y vale la pena investigar a fondo.</div></div>';
    html+='<div class="card"><div class="card-head"><div><div class="card-title">📍 Cierre por sucursal — '+mesTxt+'</div><div class="card-sub">Inicial + Compras + Traspasos − Ventas = Teórico vs. Físico</div></div></div>'
-    +'<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Sucursal</th><th>Inicial</th><th>Compras</th><th>Traspasos</th><th>Ventas $</th><th>Físico</th><th>Dif $</th><th>Dif %</th></tr></thead><tbody>'
+    +'<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Sucursal</th><th>Inicial</th><th>Compras</th><th>Traspasos</th><th>Ventas $</th><th>Físico</th><th>Dif $</th></tr></thead><tbody>'
     +supDataAgo.map(function(r){
       var col=mcol(r.dif);
       var difTxt=m$(r.dif);
       var traspTxt=r.trasp>0?'+'+f$(r.trasp):f$(r.trasp);
-      return '<tr><td style="font-weight:700">'+r.suc+'</td><td class="mono">'+f$(r.ini)+'</td><td class="mono">'+f$(r.comp)+'</td><td class="mono">'+traspTxt+'</td><td class="mono">'+f$(r.ventas_ps)+'</td><td class="mono">'+f$(r.fin)+'</td><td class="mono" style="font-weight:700;color:'+col+'">'+difTxt+'</td><td class="mono" style="font-weight:700;color:'+col+'">'+mpct(r.pct)+'</td></tr>';
+      return '<tr><td style="font-weight:700">'+r.suc+'</td><td class="mono">'+f$(r.ini)+'</td><td class="mono">'+f$(r.comp)+'</td><td class="mono">'+traspTxt+'</td><td class="mono">'+f$(r.ventas_ps)+'</td><td class="mono">'+f$(r.fin)+'</td><td class="mono" style="font-weight:700;color:'+col+'">'+difTxt+'</td></tr>';
     }).join('')
-    +'<tr style="border-top:2px solid var(--brd);font-weight:800"><td>TOTAL</td><td class="mono">'+f$(totAgo.ini)+'</td><td class="mono">'+f$(totAgo.comp)+'</td><td class="mono">'+f$(totAgo.trasp)+'</td><td class="mono">'+f$(totAgo.vta)+'</td><td class="mono">'+f$(totAgo.fin)+'</td><td class="mono" style="color:'+mcol(totAgo.dif)+'">'+m$(totAgo.dif)+'</td><td class="mono" style="color:'+mcol(totAgo.dif)+'">'+mpct(totAgo.pct)+'</td></tr>'
+    +'<tr style="border-top:2px solid var(--brd);font-weight:800"><td>TOTAL</td><td class="mono">'+f$(totAgo.ini)+'</td><td class="mono">'+f$(totAgo.comp)+'</td><td class="mono">'+f$(totAgo.trasp)+'</td><td class="mono">'+f$(totAgo.vta)+'</td><td class="mono">'+f$(totAgo.fin)+'</td><td class="mono" style="color:'+mcol(totAgo.dif)+'">'+m$(totAgo.dif)+'</td></tr>'
     +'</tbody></table></div></div>';
    html+='<div class="card"><div class="card-head"><div><div class="card-title">🔍 Detalle por sucursal — '+mesTxt+'</div><div class="card-sub">Productos con movimiento, Inicial+Compras+Traspasos−Ventas=Teórico vs. Físico</div></div></div>'
     +'<div class="suc-tabs" id="sup-ago-suc-tabs" style="margin-bottom:12px"></div>'
